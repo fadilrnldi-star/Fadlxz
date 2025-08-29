@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>⚠️ Sistem Terkunci ⚠️</title>
+  <style>
+    body {
+      background-color: black;
+      color: red;
+      font-family: monospace;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 3em;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    .box {
+      border: 2px solid red;
+      padding: 20px;
+      margin: 30px auto;
+      width: 80%;
+      background: rgba(255,0,0,0.1);
+    }
+    .small {
+      color: white;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚠️ FILE ANDA TERKUNCI ⚠️</h1>
+  <div class="box">
+    <p>Semua data penting Anda telah dienkripsi.</p>
+    <p>Untuk membuka kunci, kirim Uang ke alamat:</p>
+    <p><b>Warung BLACK</b></p>
+    <p class="small">(BA1T1JACK)</p>
+  </div>
+  <script>
+    // Tambah efek ketik biar makin dramatis
+    const box = document.querySelector(".box");
+    let msg = "Waktu tersisa: 59:59";
+    const p = document.createElement("p");
+    p.style.color = "yellow";
+    p.style.fontSize = "20px";
+    box.appendChild(p);
+
+    let sec = 3599;
+    setInterval(() => {
+      let m = String(Math.floor(sec/60)).padStart(2,"0");
+      let s = String(sec%60).padStart(2,"0");
+      p.textContent = `Waktu tersisa: ${m}:${s}`;
+      sec--;
+      if(sec < 0) sec = 3599; // reset biar nggak habis2
+    }, 1000);
+  </script>
+</body>
+</html>
